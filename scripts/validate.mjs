@@ -94,6 +94,31 @@ if (skill) {
       const d = descM[1].trim();
       if (d.length < 1 || d.length > 1024) errors.push("description fora do limite 1–1024");
     }
+    const allowedFmKeys = new Set([
+      "name",
+      "description",
+      "license",
+      "compatibility",
+      "metadata",
+      "allowed-tools",
+    ]);
+    for (const m of body.matchAll(/^([A-Za-z0-9_-]+):/gm)) {
+      if (!allowedFmKeys.has(m[1])) {
+        errors.push(`SKILL.md: campo de frontmatter fora da especificação Agent Skills: ${m[1]}`);
+      }
+    }
+    const compatM = body.match(/^compatibility:\s*(.+)$/m);
+    if (compatM && compatM[1].trim().length > 500) {
+      errors.push("SKILL.md: compatibility excede 500 caracteres");
+    }
+    if (!/^metadata:/m.test(body)) {
+      errors.push("SKILL.md: frontmatter sem metadata");
+    } else if (!/^\s+norma:\s*pt-pt\s*$/m.test(body)) {
+      errors.push("SKILL.md: metadata.norma: pt-pt em falta");
+    }
+    if (nameM && nameM[1].trim() !== path.basename(root)) {
+      warnings.push(`name (${nameM[1].trim()}) difere do nome da pasta (${path.basename(root)})`);
+    }
   }
   for (const sec of [
     "Regras Obrigatórias",
@@ -130,17 +155,33 @@ if (readme) {
     "@stats-skills-pt",
     "Exemplo de saída",
     "LICENSE",
+    "Agent Skills",
+    "Claude Code",
+    "Codex CLI",
+    "Gemini CLI",
+    "GitHub Copilot",
+    ".agents/skills/",
+    "--project",
   ]) {
     if (!readme.includes(s)) errors.push(`README não menciona: ${s}`);
   }
 }
 
+const installTargets = ["opencode", "claude", "codex", "gemini", "cursor", "copilot", "agents", "all"];
 for (const f of ["install.ps1", "install.sh"]) {
   const t = texts[f];
   if (!t) continue;
   if (!t.includes("references")) errors.push(`${f} não copia references/`);
   if (!t.includes(".bak")) errors.push(`${f} não cria backup .bak`);
-  if (f === "install.sh" && !t.startsWith("#!/usr/bin/env bash")) errors.push("install.sh sem shebang");
+  for (const target of installTargets) {
+    if (!t.includes(target)) errors.push(`${f} não suporta o alvo: ${target}`);
+  }
+  if (f === "install.sh") {
+    if (!t.startsWith("#!/usr/bin/env bash")) errors.push("install.sh sem shebang");
+    if (!t.includes("--project")) errors.push("install.sh sem opção --project");
+  } else if (!/-(Project|project)/.test(t)) {
+    errors.push("install.ps1 sem opção -Project");
+  }
 }
 
 for (const f of ["README.md", "SKILL.md", "CONTRIBUTING.md", "CHANGELOG.md"]) {

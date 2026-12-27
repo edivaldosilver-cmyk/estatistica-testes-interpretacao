@@ -1,7 +1,11 @@
 ---
 name: stats-skills-pt
 description: Guia completo de testes estatísticos para investigação quantitativa em português (pt-PT/pt-BR). Especifica porquê, como, quando, onde e o que concluir para cada teste, com pressupostos, fórmulas, IC95%, tamanho de efeito e referências. Usar quando o utilizador pedir para escolher, aplicar ou interpretar testes estatísticos, ou ao entregar dados/tabelas para análise inferencial.
-norma: pt-pt
+license: MIT
+compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
+metadata:
+  norma: pt-pt
+  version: "1.2.0"
 ---
 
 # stats-skills-pt
@@ -12,7 +16,7 @@ Guia operacional para seleção, execução e interpretação de testes estatís
 
 ## Norma linguística
 
-- Padrão: **pt-PT** (`norma: pt-pt`, campo descritivo de portabilidade; ignorado em runtime pelo OpenCode).
+- Padrão: **pt-PT** (`metadata.norma: pt-pt`, campo descritivo de portabilidade; ignorado em runtime pelos agentes compatíveis com Agent Skills).
 - Se o texto de entrada estiver integralmente em **pt-BR**, preservar a variedade do original.
 - Não misturar variedades no mesmo texto.
 

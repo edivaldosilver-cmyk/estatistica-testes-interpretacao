@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-12-27
+
+- **Multiagente:** `install.sh` e `install.ps1` aceitam alvos (`opencode`, `claude`, `codex`, `gemini`, `cursor`, `copilot`, `agents`, `all`) e a opção de instalação por projeto (`--project` / `-Project`). Sem argumentos continuam a instalar só no OpenCode.
+- **Frontmatter conforme a especificação Agent Skills:** `license: MIT`, `compatibility`, `metadata.norma: pt-pt` e `metadata.version: "1.2.0"` (o antigo campo de topo `norma` foi movido para `metadata`).
+- README com tabela de compatibilidade multiagente, exemplos de instalação/desinstalação por agente e sintaxe de invocação.
+- Validador verifica campos de frontmatter permitidos, `metadata.norma`, alvos dos instaladores e menções multiagente no README.
+- CI testa `install.sh all` + instalação por projeto no Linux e `install.ps1 all` + `-Project` no Windows.
+
 ## [1.1.1] - 2026-12-27
 
 - Renomeação completa do skill e do repositório para `stats-skills-pt`: ID/nome no frontmatter do `SKILL.md`, título, pasta de instalação nos dois instaladores, README, validador e CI. A release `v1.1.0` mantém o ID antigo (`estatistica-testes-interpretacao`).

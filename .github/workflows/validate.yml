@@ -26,23 +26,47 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           bash -n install.sh
-          bash install.sh
-          DEST="$HOME/.config/opencode/skills/stats-skills-pt"
-          test -f "$DEST/SKILL.md"
-          test -f "$DEST/references/01-comparacao-2-grupos.md"
+          TMPHOME="$(mktemp -d)"
+          HOME="$TMPHOME" bash install.sh all
+          for d in .config/opencode .claude .codex .gemini .cursor .copilot .agents; do
+            DEST="$TMPHOME/$d/skills/stats-skills-pt"
+            test -f "$DEST/SKILL.md"
+            test -f "$DEST/references/01-comparacao-2-grupos.md"
+          done
           sleep 1
-          bash install.sh
-          ls "$DEST"/SKILL.md.*.bak >/dev/null
+          HOME="$TMPHOME" bash install.sh opencode
+          ls "$TMPHOME/.config/opencode/skills/stats-skills-pt"/SKILL.md.*.bak >/dev/null
+          TMPPROJ="$(mktemp -d)"
+          REPO="$PWD"
+          (cd "$TMPPROJ" && bash "$REPO/install.sh" claude agents --project)
+          test -f "$TMPPROJ/.claude/skills/stats-skills-pt/SKILL.md"
+          test -f "$TMPPROJ/.agents/skills/stats-skills-pt/references/01-comparacao-2-grupos.md"
+          rm -rf "$TMPHOME" "$TMPPROJ"
       - name: Install (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          ./install.ps1
-          $dest = Join-Path $HOME ".config\opencode\skills\stats-skills-pt"
-          if (-not (Test-Path (Join-Path $dest "SKILL.md"))) { exit 1 }
-          if (-not (Test-Path (Join-Path $dest "references\01-comparacao-2-grupos.md"))) { exit 1 }
+          $repo = (Get-Location).Path
+          ./install.ps1 all
+          foreach ($d in @(".config\opencode", ".claude", ".codex", ".gemini", ".cursor", ".copilot", ".agents")) {
+            $dest = Join-Path $HOME "$d\skills\stats-skills-pt"
+            if (-not (Test-Path (Join-Path $dest "SKILL.md"))) { throw "SKILL.md em falta: $dest" }
+            if (-not (Test-Path (Join-Path $dest "references\01-comparacao-2-grupos.md"))) { throw "references em falta: $dest" }
+          }
           Start-Sleep -Seconds 1
-          ./install.ps1
-          if (-not (Get-ChildItem $dest -Filter "SKILL.md.*.bak")) { exit 1 }
+          ./install.ps1 opencode
+          $opencode = Join-Path $HOME ".config\opencode\skills\stats-skills-pt"
+          if (-not (Get-ChildItem $opencode -Filter "SKILL.md.*.bak")) { throw "backup .bak não criado" }
+          $proj = Join-Path ([IO.Path]::GetTempPath()) ("skill-proj-" + [guid]::NewGuid().ToString("N"))
+          New-Item -ItemType Directory -Force -Path $proj | Out-Null
+          Push-Location $proj
+          try {
+            & "$repo\install.ps1" claude, agents -Project
+            if (-not (Test-Path (Join-Path $proj ".claude\skills\stats-skills-pt\SKILL.md"))) { throw "projeto claude em falta" }
+            if (-not (Test-Path (Join-Path $proj ".agents\skills\stats-skills-pt\references\01-comparacao-2-grupos.md"))) { throw "projeto agents em falta" }
+          } finally {
+            Pop-Location
+          }
+          Remove-Item $proj -Recurse -Force
       - name: Verify example
         run: python scripts/verify_examples.py
