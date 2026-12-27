@@ -1,11 +1,11 @@
-# install.ps1 — instala o skill em ~/.config/opencode/skills/estatistica-testes-interpretacao
+# install.ps1 — instala o skill em ~/.config/opencode/skills/stats-skills-pt
 # Cria backup com timestamp, copia SKILL.md e references/, grava em UTF-8 sem BOM e verifica os primeiros bytes.
 
 $ErrorActionPreference = "Stop"
 
 $src     = Join-Path $PSScriptRoot "SKILL.md"
 $srcRefs = Join-Path $PSScriptRoot "references"
-$dir     = Join-Path $HOME ".config\opencode\skills\estatistica-testes-interpretacao"
+$dir     = Join-Path $HOME ".config\opencode\skills\stats-skills-pt"
 $path    = Join-Path $dir "SKILL.md"
 $refDir  = Join-Path $dir "references"
 

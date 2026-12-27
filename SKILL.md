@@ -1,10 +1,10 @@
 ---
-name: estatistica-testes-interpretacao
+name: stats-skills-pt
 description: Guia completo de testes estatísticos para investigação quantitativa em português (pt-PT/pt-BR). Especifica porquê, como, quando, onde e o que concluir para cada teste, com pressupostos, fórmulas, IC95%, tamanho de efeito e referências. Usar quando o utilizador pedir para escolher, aplicar ou interpretar testes estatísticos, ou ao entregar dados/tabelas para análise inferencial.
 norma: pt-pt
 ---
 
-# estatistica-testes-interpretacao
+# stats-skills-pt
 
 ## Objetivo
 

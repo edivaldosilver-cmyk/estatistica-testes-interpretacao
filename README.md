@@ -1,4 +1,4 @@
-# estatistica-testes-interpretacao
+# stats-skills-pt
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenCode Skill](https://img.shields.io/badge/OpenCode-Skill-blue)](https://opencode.ai)
@@ -19,7 +19,7 @@ bash install.sh
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Invocação explícita no OpenCode: `@estatistica-testes-interpretacao`.
+Invocação explícita no OpenCode: `@stats-skills-pt`.
 
 ## Requisitos
 
@@ -34,7 +34,7 @@ Para cada teste, responde a: **Porquê**, **Como**, **Quando**, **Onde**, **Que 
 ## Estrutura
 
 ```text
-estatistica-testes-interpretacao/
+stats-skills-pt/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
@@ -98,12 +98,12 @@ O `install.sh` tem paridade: backup `.bak`, cópia de `SKILL.md` e `references/`
 
 ### Instalação por projeto
 
-Copiar `SKILL.md` e `references/` para `.opencode/skills/estatistica-testes-interpretacao/`.
+Copiar `SKILL.md` e `references/` para `.opencode/skills/stats-skills-pt/`.
 
 ### Desinstalação
 
 ```bash
-rm -rf ~/.config/opencode/skills/estatistica-testes-interpretacao
+rm -rf ~/.config/opencode/skills/stats-skills-pt
 ```
 
 ## Exemplo de saída

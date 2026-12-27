@@ -3,7 +3,7 @@ set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)/SKILL.md"
 REFS_SRC="$(cd "$(dirname "$0")" && pwd)/references"
-DEST_DIR="$HOME/.config/opencode/skills/estatistica-testes-interpretacao"
+DEST_DIR="$HOME/.config/opencode/skills/stats-skills-pt"
 DEST="$DEST_DIR/SKILL.md"
 REFS_DEST="$DEST_DIR/references"
 

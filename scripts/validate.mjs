@@ -127,7 +127,7 @@ if (readme) {
     "install.sh",
     "install.ps1",
     "ExecutionPolicy",
-    "@estatistica-testes-interpretacao",
+    "@stats-skills-pt",
     "Exemplo de saída",
     "LICENSE",
   ]) {

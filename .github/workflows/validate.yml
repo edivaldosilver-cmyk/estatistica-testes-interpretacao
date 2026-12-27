@@ -27,7 +27,7 @@ jobs:
         run: |
           bash -n install.sh
           bash install.sh
-          DEST="$HOME/.config/opencode/skills/estatistica-testes-interpretacao"
+          DEST="$HOME/.config/opencode/skills/stats-skills-pt"
           test -f "$DEST/SKILL.md"
           test -f "$DEST/references/01-comparacao-2-grupos.md"
           sleep 1
@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: |
           ./install.ps1
-          $dest = Join-Path $HOME ".config\opencode\skills\estatistica-testes-interpretacao"
+          $dest = Join-Path $HOME ".config\opencode\skills\stats-skills-pt"
           if (-not (Test-Path (Join-Path $dest "SKILL.md"))) { exit 1 }
           if (-not (Test-Path (Join-Path $dest "references\01-comparacao-2-grupos.md"))) { exit 1 }
           Start-Sleep -Seconds 1
