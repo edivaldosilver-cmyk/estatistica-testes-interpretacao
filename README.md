@@ -42,12 +42,28 @@ Para cada teste estatístico, responde a cinco perguntas:
 
 ## Instalação
 
+### Windows (PowerShell)
+
+```powershell
+.\install.ps1
+```
+
+O script cria a pasta de destino, copia o `SKILL.md` em UTF-8 sem BOM e faz backup da versão anterior, se existir. Alternativa manual:
+
+```powershell
+$dest = "$env:USERPROFILE\.config\opencode\skills\estatistica-testes-interpretacao"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item .\SKILL.md "$dest\SKILL.md" -Force
+```
+
 ### Linux / macOS
 
 ```bash
 mkdir -p ~/.config/opencode/skills/estatistica-testes-interpretacao
 cp SKILL.md ~/.config/opencode/skills/estatistica-testes-interpretacao/SKILL.md
 ```
+
+Depois de instalar em qualquer plataforma, **reinicia o OpenCode** para a skill ficar disponível.
 
 ## Uso
 
