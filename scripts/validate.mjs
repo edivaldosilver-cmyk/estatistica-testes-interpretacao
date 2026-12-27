@@ -1,0 +1,170 @@
+import fs from "fs";
+import path from "path";
+
+const root = process.cwd();
+const errors = [];
+const warnings = [];
+const required = new Set();
+
+function walk(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, acc);
+    else acc.push(path.relative(root, full).replaceAll("\\", "/"));
+  }
+  return acc;
+}
+
+function readText(relPath) {
+  required.add(relPath);
+  const p = path.join(root, relPath);
+  if (!fs.existsSync(p)) {
+    errors.push(`AUSENTE: ${relPath}`);
+    return null;
+  }
+  const buf = fs.readFileSync(p);
+  if (buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF) {
+    errors.push(`BOM UTF-8 detetado: ${relPath}`);
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buf);
+  } catch {
+    errors.push(`UTF-8 inválido: ${relPath}`);
+    return null;
+  }
+}
+
+const requiredFiles = [
+  "SKILL.md",
+  "README.md",
+  "LICENSE",
+  "CONTRIBUTING.md",
+  "CHANGELOG.md",
+  ".gitignore",
+  ".markdownlint-cli2.jsonc",
+  "install.ps1",
+  "install.sh",
+  "references/01-comparacao-2-grupos.md",
+  "references/02-comparacao-3-grupos.md",
+  "references/03-categoricas.md",
+  "references/04-correlacao.md",
+  "references/05-regressao.md",
+  "references/06-fiabilidade.md",
+  "references/07-pressupostos.md",
+  "references/templates/relatorio.md",
+  "examples/dataset_sintetico.csv",
+  "examples/analise_exemplo.py",
+  "scripts/validate.mjs",
+  "scripts/verify_examples.py",
+  ".github/workflows/validate.yml",
+];
+const texts = Object.fromEntries(requiredFiles.map((f) => [f, readText(f)]));
+
+const allFiles = walk(root);
+for (const f of allFiles) {
+  if (!/\.(md|ya?ml|json|jsonc|mjs|py|ps1|sh|csv|txt)$/i.test(f) || required.has(f)) continue;
+  const buf = fs.readFileSync(path.join(root, f));
+  if (buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF) {
+    errors.push(`BOM UTF-8 detetado: ${f}`);
+  }
+}
+
+const skill = texts["SKILL.md"];
+const readme = texts["README.md"];
+
+if (skill) {
+  const fm = skill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fm) {
+    errors.push("SKILL.md sem frontmatter válido");
+  } else {
+    const body = fm[1];
+    const nameM = body.match(/^name:\s*(.+)$/m);
+    const descM = body.match(/^description:\s*(.+)$/m);
+    if (!nameM) {
+      errors.push("Frontmatter sem name");
+    } else {
+      const name = nameM[1].trim();
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) errors.push("name inválido (kebab-case)");
+      if (name.length < 1 || name.length > 64) errors.push("name fora do limite 1–64");
+    }
+    if (!descM) {
+      errors.push("Frontmatter sem description");
+    } else {
+      const d = descM[1].trim();
+      if (d.length < 1 || d.length > 1024) errors.push("description fora do limite 1–1024");
+    }
+  }
+  for (const sec of [
+    "Regras Obrigatórias",
+    "Árvore de Decisão",
+    "Formato de Saída",
+    "Exemplo de Aplicação",
+    "Referências (DOI)",
+  ]) {
+    if (!skill.includes(sec)) errors.push(`SKILL.md: secção em falta: ${sec}`);
+  }
+  const refsInSkill = [...skill.matchAll(/`(references\/[^`]+\.md)`/g)].map((m) => m[1]);
+  for (const r of new Set(refsInSkill)) {
+    if (!fs.existsSync(path.join(root, r))) errors.push(`SKILL.md referencia ficheiro inexistente: ${r}`);
+  }
+  for (const f of allFiles.filter((f) => f.startsWith("references/") && f.endsWith(".md"))) {
+    if (!refsInSkill.includes(f)) warnings.push(`references não indexado no SKILL.md: ${f}`);
+  }
+}
+
+for (const f of allFiles.filter((f) => /^references\/0\d-.*\.md$/.test(f))) {
+  const t = texts[f] ?? readText(f);
+  if (!t) continue;
+  for (const key of ["**Porquê:**", "**Como:**", "**Conclusões:**"]) {
+    if (!t.includes(key)) errors.push(`${f}: campo em falta: ${key}`);
+  }
+  if (!/^## \d+\.\d+/m.test(t)) errors.push(`${f}: sem secções ## N.N`);
+}
+
+if (readme) {
+  for (const s of [
+    "install.sh",
+    "install.ps1",
+    "ExecutionPolicy",
+    "@estatistica-testes-interpretacao",
+    "Exemplo de saída",
+    "LICENSE",
+  ]) {
+    if (!readme.includes(s)) errors.push(`README não menciona: ${s}`);
+  }
+}
+
+for (const f of ["install.ps1", "install.sh"]) {
+  const t = texts[f];
+  if (!t) continue;
+  if (!t.includes("references")) errors.push(`${f} não copia references/`);
+  if (!t.includes(".bak")) errors.push(`${f} não cria backup .bak`);
+  if (f === "install.sh" && !t.startsWith("#!/usr/bin/env bash")) errors.push("install.sh sem shebang");
+}
+
+for (const f of ["README.md", "SKILL.md", "CONTRIBUTING.md", "CHANGELOG.md"]) {
+  const t = texts[f];
+  if (!t) continue;
+  for (const m of t.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+    const target = m[1].split("#")[0].trim();
+    if (!target || /^(https?:|mailto:|#)/.test(target)) continue;
+    if (!fs.existsSync(path.join(root, target))) errors.push(`${f}: link relativo quebrado: ${m[1]}`);
+  }
+}
+
+const csv = texts["examples/dataset_sintetico.csv"];
+if (csv) {
+  const lines = csv.trim().split(/\r?\n/);
+  if (lines[0] !== "grupo,genero,autoeficacia,idade") errors.push("dataset: cabeçalho inesperado");
+  if (lines.length - 1 !== 40) warnings.push(`dataset: ${lines.length - 1} linhas de dados (esperado 40)`);
+}
+
+if (errors.length) {
+  console.error("Falhas de validação:");
+  for (const e of errors) console.error(" - " + e);
+  for (const w of warnings) console.warn(" Aviso: " + w);
+  process.exit(1);
+}
+console.log(`Validação OK (${required.size} ficheiros obrigatórios verificados)`);
+for (const w of warnings) console.warn(" Aviso: " + w);

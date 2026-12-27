@@ -11,8 +11,17 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
 
-# Dados sintéticos / temporários
+# Node
+node_modules/
+
+# Dados temporários (manter examples/)
 *.xlsx
 *.csv
 !examples/*.csv
+
+# Logs e backups
+*.log
+*.bak
+*.bak.*
