@@ -52,11 +52,13 @@ const requiredFiles = [
   "references/05-regressao.md",
   "references/06-fiabilidade.md",
   "references/07-pressupostos.md",
+  "references/08-poder-e-erros-comuns.md",
   "references/templates/relatorio.md",
   "examples/dataset_sintetico.csv",
   "examples/analise_exemplo.py",
   "scripts/validate.mjs",
   "scripts/verify_examples.py",
+  "scripts/verify_formulas.py",
   ".github/workflows/validate.yml",
 ];
 const texts = Object.fromEntries(requiredFiles.map((f) => [f, readText(f)]));
@@ -136,6 +138,12 @@ if (skill) {
   for (const f of allFiles.filter((f) => f.startsWith("references/") && f.endsWith(".md"))) {
     if (!refsInSkill.includes(f)) warnings.push(`references não indexado no SKILL.md: ${f}`);
   }
+  for (const ref of ["references/08-poder-e-erros-comuns.md", "references/templates/relatorio.md"]) {
+    if (!skill.includes(ref)) errors.push(`SKILL.md não referencia: ${ref}`);
+  }
+  for (const sec of ["Poder Estatístico e Tamanho de Amostra", "Erros Comuns a Evitar"]) {
+    if (!skill.includes(sec)) errors.push(`SKILL.md: secção em falta: ${sec}`);
+  }
 }
 
 for (const f of allFiles.filter((f) => /^references\/0\d-.*\.md$/.test(f))) {
@@ -162,6 +170,7 @@ if (readme) {
     "GitHub Copilot",
     ".agents/skills/",
     "--project",
+    "verify_formulas.py",
   ]) {
     if (!readme.includes(s)) errors.push(`README não menciona: ${s}`);
   }

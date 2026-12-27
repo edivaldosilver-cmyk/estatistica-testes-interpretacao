@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0] - 2026-12-27
+
+- **Família 8 — poder estatístico, tamanho de amostra e erros comuns:** novo `references/08-poder-e-erros-comuns.md` com fórmulas de n/poder (2 médias, 2 proporções, correlação por Fisher z, ANOVA, χ², regressão logística/EPV), exemplos numéricos, comandos G*Power/R/Python e checklist de erros comuns; `SKILL.md` passa a apontar para este ficheiro e para `references/templates/relatorio.md` no Formato de Saída.
+- **`scripts/verify_formulas.py`:** valida em modo offline (identidades e constantes) e em modo referência (`--require-reference`) contra SciPy, statsmodels e pingouin: Spearman com empates, Kendall τ_b, Mann-Whitney (U, p com empates/continuidade, r = |Z|/√N), t Student/Welch/emparelhado (d_z vs d_av), ANOVA (F, η², ω²), Kruskal-Wallis (H, ε²), qui-quadrado/Yates, V de Cramér e correção de Bergsma, Fisher exato, McNemar e alfa de Cronbach.
+- **CI:** instala SciPy, statsmodels e pingouin e corre `verify_formulas.py --require-reference` em Ubuntu e Windows (além do exemplo e dos instaladores multiagente).
+- **`description` do frontmatter** ampliada com os nomes dos testes (≈ 600 caracteres, dentro do limite de 1024) para melhorar o discovery automático; `metadata.version` atualizada para `"1.3.0"`.
+
 ## [1.2.0] - 2026-12-27
 
 - **Multiagente:** `install.sh` e `install.ps1` aceitam alvos (`opencode`, `claude`, `codex`, `gemini`, `cursor`, `copilot`, `agents`, `all`) e a opção de instalação por projeto (`--project` / `-Project`). Sem argumentos continuam a instalar só no OpenCode.

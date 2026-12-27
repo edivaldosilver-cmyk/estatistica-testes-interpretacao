@@ -1,11 +1,11 @@
 ---
 name: stats-skills-pt
-description: Guia completo de testes estatísticos para investigação quantitativa em português (pt-PT/pt-BR). Especifica porquê, como, quando, onde e o que concluir para cada teste, com pressupostos, fórmulas, IC95%, tamanho de efeito e referências. Usar quando o utilizador pedir para escolher, aplicar ou interpretar testes estatísticos, ou ao entregar dados/tabelas para análise inferencial.
+description: Guia completo de testes estatísticos para investigação quantitativa em português (pt-PT/pt-BR): escolher, aplicar e interpretar testes (t de Student, Welch, Mann-Whitney, Wilcoxon, ANOVA, Kruskal-Wallis, Friedman, qui-quadrado, Fisher, McNemar, Pearson, Spearman, Kendall, regressão linear, logística e Poisson, alfa de Cronbach, ómega de McDonald), com pressupostos, fórmulas, IC95%, tamanho de efeito, poder estatístico e referências com DOI. Usar quando o utilizador pedir para escolher, aplicar ou interpretar testes estatísticos, ou ao entregar dados/tabelas para análise inferencial.
 license: MIT
 compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
 metadata:
   norma: pt-pt
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # stats-skills-pt
@@ -78,6 +78,8 @@ Nível de mensuração?
 5. **Interpretação:** linguagem natural; associação vs causalidade; limitações.
 6. **Alternativa:** teste alternativo se pressupostos falharem.
 
+Usar `references/templates/relatorio.md` como estrutura mínima do relatório.
+
 ## Exemplo de Aplicação
 
 **Pergunta:** "Há diferença na autoeficácia entre géneros?" (valores ilustrativos, sintéticos)
@@ -90,9 +92,10 @@ Nível de mensuração?
 
 ## Poder Estatístico e Tamanho de Amostra
 
-- Ferramentas: G*Power, R `pwr`, Python `statsmodels.stats.power`.
-- Reportar: α, poder (1 − β ≥ 0,80), tamanho de efeito esperado (literatura/piloto), *n* por grupo e cálculo realizado.
-- Para correlação, usar transformação de Fisher *z*; para proporções, testes de potência apropriados.
+- Ferramentas: G*Power, R `pwr`, Python `statsmodels.stats.power` e `pingouin`.
+- Reportar: α, poder (1 − β ≥ 0,80), teste bicaudal/unilateral, tamanho de efeito esperado (literatura/piloto), *n* por grupo e total, perdas previstas e cálculo realizado.
+- 2 médias independentes: *n* por grupo ≈ 2(z₁₋α/₂ + z₁₋β)²/*d*²; correlação: transformação de Fisher *z*; proporções e ANOVA: fórmulas em `references/08-poder-e-erros-comuns.md`.
+- Detalhe (fórmulas, exemplos numéricos e comandos R/Python): `references/08-poder-e-erros-comuns.md`.
 
 ## Erros Comuns a Evitar
 
@@ -101,6 +104,7 @@ Nível de mensuração?
 - Confundir fiabilidade (α/ω) com unidimensionalidade (exige análise fatorial/CFA).
 - Trocar "significativo" por "importante" sem tamanho de efeito/IC.
 - Ignorar empates em Spearman/Kendall e sobredispersão em contagens.
+- Checklist completa: `references/08-poder-e-erros-comuns.md`.
 
 ## Referências (DOI)
 
@@ -129,5 +133,6 @@ Nível de mensuração?
 - `references/05-regressao.md`
 - `references/06-fiabilidade.md`
 - `references/07-pressupostos.md`
+- `references/08-poder-e-erros-comuns.md`
 - `references/templates/relatorio.md`
 - `examples/analise_exemplo.py` e `examples/dataset_sintetico.csv`

@@ -73,13 +73,15 @@ stats-skills-pt/
 │   ├── 05-regressao.md
 │   ├── 06-fiabilidade.md
 │   ├── 07-pressupostos.md
+│   ├── 08-poder-e-erros-comuns.md
 │   └── templates/relatorio.md
 ├── examples/
 │   ├── dataset_sintetico.csv
 │   └── analise_exemplo.py
 ├── scripts/
 │   ├── validate.mjs
-│   └── verify_examples.py
+│   ├── verify_examples.py
+│   └── verify_formulas.py
 └── .github/workflows/validate.yml
 ```
 
@@ -94,6 +96,9 @@ stats-skills-pt/
 | Regressão | Linear simples/múltipla (VIF, Cook's D, DW), Logística (EPV, calibração), Poisson/BN (sobredispersão, zero-inflada) |
 | Fiabilidade | Alfa de Cronbach (Feldt/bootstrap), Ómega de McDonald (ω e ω_h) |
 | Pressupostos | Shapiro-Wilk (3≤n≤5000 + Q-Q), Levene/BF, KS-Lilliefors |
+| Poder e erros comuns | Fórmulas de n/poder (médias, proporções, correlação, ANOVA, χ²), G*Power/pwr/statsmodels e checklist de erros |
+
+Fórmulas-chave (Spearman com empates, Kendall τ_b, Mann-Whitney *r* = |*Z*|/√*N*, ε², V de Cramér corrigido por Bergsma, McNemar, alfa de Cronbach) são verificadas em CI pelo `scripts/verify_formulas.py` contra SciPy, statsmodels e pingouin. O template de relatório está em `references/templates/relatorio.md`.
 
 ## Norma linguística
 
@@ -149,7 +154,7 @@ n₁ = 47 (Feminino), n₂ = 53 (Masculino); Shapiro Feminino p = 0,08, Masculin
 
 ## Referências e Validação
 
-Ver secção final de `SKILL.md` (15 referências com DOI). CI em `.github/workflows/validate.yml` valida Markdown, frontmatter (especificação Agent Skills), instalação multiagente global e por projeto (Ubuntu/Windows) e exemplo.
+Ver secção final de `SKILL.md` (15 referências com DOI). CI em `.github/workflows/validate.yml` valida Markdown, frontmatter (especificação Agent Skills), instalação multiagente global e por projeto (Ubuntu/Windows), exemplo reprodutível e fórmulas comparadas com SciPy, statsmodels e pingouin.
 
 ## Licença
 
