@@ -1,1 +1,18 @@
----PASTE_AQUI_O_GITIGNORE---
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Dados sintéticos / temporários
+*.xlsx
+*.csv
+!examples/*.csv
