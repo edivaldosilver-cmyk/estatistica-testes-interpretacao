@@ -7,6 +7,7 @@ Em produção, usar scipy.stats.mannwhitneyu / pingouin.
 import csv
 import math
 import os
+import sys
 
 
 def mean(xs):
@@ -79,6 +80,9 @@ def ci_r_fisher(r, n, zcrit=1.96):
 
 
 def main():
+    # Garante UTF-8 mesmo em consolas Windows (cp1252), onde "≈" e acentos falham.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     path = os.path.join(os.path.dirname(__file__), "dataset_sintetico.csv")
     with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

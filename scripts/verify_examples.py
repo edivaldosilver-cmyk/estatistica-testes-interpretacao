@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Executa o exemplo reprodutível e verifica o relato mínimo e a sanidade dos valores."""
+import os
 import re
 import subprocess
 import sys
 
+# UTF-8 obrigatório no Windows (cp1252 não codifica "≈" nem acentos compostos).
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 res = subprocess.run(
     [sys.executable, "examples/analise_exemplo.py"],
     capture_output=True,
     text=True,
+    encoding="utf-8",
+    env=env,
     check=True,
 )
 print(res.stdout, end="")
