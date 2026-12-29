@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Markdown lint
         run: npx --yes markdownlint-cli2 "**/*.md"
+      - name: Validate markdown tables
+        run: python scripts/validate_tables.py
       - name: Validate skill
         run: node scripts/validate.mjs
       - name: Install (Linux)
