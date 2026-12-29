@@ -5,14 +5,15 @@ SKILL_NAME="stats-skills-pt"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$SCRIPT_DIR/SKILL.md"
 REFS_SRC="$SCRIPT_DIR/references"
+EXAMPLES_SRC="$SCRIPT_DIR/examples"
 ALL_AGENTS=(opencode claude codex gemini cursor copilot agents)
 
 usage() {
   cat <<'EOF'
 Uso: ./install.sh [agente ...] [--project]
 
-Instala o skill stats-skills-pt (SKILL.md + references/) no diretório global
-de cada agente. Sem argumentos instala apenas no OpenCode.
+Instala o skill stats-skills-pt (SKILL.md + references/ + examples/) no
+diretório global de cada agente. Sem argumentos instala apenas no OpenCode.
 
 Agentes:
   opencode   ~/.config/opencode/skills/stats-skills-pt   (padrão)
@@ -95,12 +96,13 @@ target_rel() {
 
 install_one() {
   local agent="$1"
-  local rel dest_dir dest refs_dest stamp n_refs
+  local rel dest_dir dest refs_dest examples_dest stamp n_refs n_examples
 
   rel="$(target_rel "$agent")"
   dest_dir="$ROOT/$rel/$SKILL_NAME"
   dest="$dest_dir/SKILL.md"
   refs_dest="$dest_dir/references"
+  examples_dest="$dest_dir/examples"
 
   mkdir -p "$dest_dir"
   stamp="$(date +%Y%m%d-%H%M%S)"
@@ -120,6 +122,17 @@ install_one() {
     cp -a "$REFS_SRC" "$refs_dest"
     n_refs="$(find "$refs_dest" -type f | wc -l | tr -d ' ')"
     echo "Referências instaladas: $n_refs ficheiros"
+  fi
+
+  if [ -d "$EXAMPLES_SRC" ]; then
+    if [ -d "$examples_dest" ]; then
+      cp -a "$examples_dest" "$examples_dest.$stamp.bak"
+      rm -rf "$examples_dest"
+    fi
+    cp -a "$EXAMPLES_SRC" "$examples_dest"
+    rm -rf "$examples_dest/__pycache__"
+    n_examples="$(find "$examples_dest" -type f | wc -l | tr -d ' ')"
+    echo "Exemplos instalados: $n_examples ficheiros"
   fi
 
   if head -c 3 "$dest" | od -An -tx1 | tr -d ' \n' | grep -q "efbbbf"; then

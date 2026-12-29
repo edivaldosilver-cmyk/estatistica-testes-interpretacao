@@ -5,7 +5,7 @@ license: MIT
 compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
 metadata:
   norma: pt-pt
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # stats-skills-pt
@@ -89,6 +89,7 @@ Usar `references/templates/relatorio.md` como estrutura mínima do relatório.
 - **Decisão:** Mann-Whitney *U* (não paramétrico).
 - **Resultado:** *U* ≈ 1042,5; *p* = 0,16; *r* = 0,14 (pequeno); IC95% de *r* ≈ [−0,06; 0,33].
 - **Interpretação:** sem evidência de diferença significativa; efeito pequeno; associação, não causalidade.
+- **Nota:** exemplo ilustrativo (valores hipotéticos, não corresponde ao dataset do repositório). O exemplo reprodutível em `examples/` usa n = 20/20: *U* = 114,0; *p* ≈ 0,014; *r* = 0,39; IC95% ≈ [0,09; 0,62].
 
 ## Poder Estatístico e Tamanho de Amostra
 

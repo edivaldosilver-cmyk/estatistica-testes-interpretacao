@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se usar este skill em trabalho académico ou investigação, cite-o conforme abaixo."
+type: software
+title: "stats-skills-pt — Skill multiagente de testes estatísticos (pt-PT/pt-BR)"
+abstract: >-
+  Skill no formato Agent Skills para seleção, execução e interpretação de testes
+  estatísticos: 27 testes em 7 famílias, pressupostos, fórmulas, IC95%, tamanho de
+  efeito, poder estatístico e erros comuns, referências com DOI e exemplo reprodutível.
+  Compatível com OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI e GitHub Copilot.
+authors:
+  - name: "edivaldosilver-cmyk"
+version: 1.3.1
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/edivaldosilver-cmyk/stats-skills-pt"
+url: "https://github.com/edivaldosilver-cmyk/stats-skills-pt"
+keywords:
+  - estatistica
+  - testes-estatisticos
+  - inferencia-estatistica
+  - agent-skills
+  - opencode
+  - claude-code
+  - codex-cli

@@ -39,7 +39,10 @@ const requiredFiles = [
   "SKILL.md",
   "README.md",
   "LICENSE",
+  "CITATION.cff",
   "CONTRIBUTING.md",
+  "CODE_OF_CONDUCT.md",
+  "SECURITY.md",
   "CHANGELOG.md",
   ".gitignore",
   ".markdownlint-cli2.jsonc",
@@ -59,6 +62,9 @@ const requiredFiles = [
   "scripts/validate.mjs",
   "scripts/verify_examples.py",
   "scripts/verify_formulas.py",
+  ".github/ISSUE_TEMPLATE/bug_report.yml",
+  ".github/ISSUE_TEMPLATE/feature_request.yml",
+  ".github/pull_request_template.md",
   ".github/workflows/validate.yml",
 ];
 const texts = Object.fromEntries(requiredFiles.map((f) => [f, readText(f)]));
@@ -74,6 +80,7 @@ for (const f of allFiles) {
 
 const skill = texts["SKILL.md"];
 const readme = texts["README.md"];
+let skillVersion = null;
 
 if (skill) {
   const fm = skill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -118,6 +125,15 @@ if (skill) {
     } else if (!/^\s+norma:\s*pt-pt\s*$/m.test(body)) {
       errors.push("SKILL.md: metadata.norma: pt-pt em falta");
     }
+    const versionM = body.match(/^\s+version:\s*"?([^"\r\n]+)"?\s*$/m);
+    if (!versionM) {
+      errors.push("SKILL.md: metadata.version em falta");
+    } else {
+      skillVersion = versionM[1].trim();
+      if (!/^\d+\.\d+\.\d+$/.test(skillVersion)) {
+        errors.push(`SKILL.md: metadata.version inválida (esperado X.Y.Z): ${skillVersion}`);
+      }
+    }
     if (nameM && nameM[1].trim() !== path.basename(root)) {
       warnings.push(`name (${nameM[1].trim()}) difere do nome da pasta (${path.basename(root)})`);
     }
@@ -134,6 +150,9 @@ if (skill) {
   const refsInSkill = [...skill.matchAll(/`(references\/[^`]+\.md)`/g)].map((m) => m[1]);
   for (const r of new Set(refsInSkill)) {
     if (!fs.existsSync(path.join(root, r))) errors.push(`SKILL.md referencia ficheiro inexistente: ${r}`);
+  }
+  for (const m of skill.matchAll(/`(examples\/[^`]+)`/g)) {
+    if (!fs.existsSync(path.join(root, m[1]))) errors.push(`SKILL.md referencia ficheiro inexistente: ${m[1]}`);
   }
   for (const f of allFiles.filter((f) => f.startsWith("references/") && f.endsWith(".md"))) {
     if (!refsInSkill.includes(f)) warnings.push(`references não indexado no SKILL.md: ${f}`);
@@ -171,9 +190,64 @@ if (readme) {
     ".agents/skills/",
     "--project",
     "verify_formulas.py",
+    "CITATION.cff",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
   ]) {
     if (!readme.includes(s)) errors.push(`README não menciona: ${s}`);
   }
+}
+
+const changelog = texts["CHANGELOG.md"];
+const citation = texts["CITATION.cff"];
+let changelogVersion = null;
+let changelogDate = null;
+let citationVersion = null;
+let citationDate = null;
+
+if (changelog) {
+  const cm = changelog.match(/^## \[([^\]]+)\] - (\d{4}-\d{2}-\d{2})\s*$/m);
+  if (!cm) {
+    errors.push("CHANGELOG.md: sem secção '## [versão] - AAAA-MM-DD'");
+  } else {
+    changelogVersion = cm[1];
+    changelogDate = cm[2];
+  }
+}
+
+if (citation) {
+  const vm = citation.match(/^version:\s*"?([^"\r\n]+)"?\s*$/m);
+  const dm = citation.match(/^date-released:\s*"?([^"\r\n]+)"?\s*$/m);
+  if (!vm) {
+    errors.push("CITATION.cff: version em falta");
+  } else {
+    citationVersion = vm[1].trim();
+  }
+  if (!dm) {
+    errors.push("CITATION.cff: date-released em falta");
+  } else {
+    citationDate = dm[1].trim();
+  }
+  if (!/^cff-version:\s*1\.2\.0\s*$/m.test(citation)) {
+    errors.push("CITATION.cff: cff-version deve ser 1.2.0");
+  }
+  if (!/^license:\s*MIT\s*$/m.test(citation)) {
+    errors.push("CITATION.cff: license MIT em falta");
+  }
+  if (!citation.includes("https://github.com/edivaldosilver-cmyk/stats-skills-pt")) {
+    errors.push("CITATION.cff: repository-code em falta");
+  }
+}
+
+const versions = new Set([skillVersion, changelogVersion, citationVersion].filter(Boolean));
+if (versions.size > 1) {
+  errors.push(
+    `Versões dessincronizadas: SKILL.md=${skillVersion ?? "?"}, CHANGELOG.md=${changelogVersion ?? "?"}, CITATION.cff=${citationVersion ?? "?"}`,
+  );
+}
+if (changelogDate && citationDate && changelogDate !== citationDate) {
+  errors.push(`Datas dessincronizadas: CHANGELOG.md=${changelogDate}, CITATION.cff=${citationDate}`);
 }
 
 const installTargets = ["opencode", "claude", "codex", "gemini", "cursor", "copilot", "agents", "all"];
@@ -181,6 +255,7 @@ for (const f of ["install.ps1", "install.sh"]) {
   const t = texts[f];
   if (!t) continue;
   if (!t.includes("references")) errors.push(`${f} não copia references/`);
+  if (!t.includes("examples")) errors.push(`${f} não copia examples/`);
   if (!t.includes(".bak")) errors.push(`${f} não cria backup .bak`);
   for (const target of installTargets) {
     if (!t.includes(target)) errors.push(`${f} não suporta o alvo: ${target}`);
@@ -193,7 +268,7 @@ for (const f of ["install.ps1", "install.sh"]) {
   }
 }
 
-for (const f of ["README.md", "SKILL.md", "CONTRIBUTING.md", "CHANGELOG.md"]) {
+for (const f of ["README.md", "SKILL.md", "CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md", "CODE_OF_CONDUCT.md"]) {
   const t = texts[f];
   if (!t) continue;
   for (const m of t.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {

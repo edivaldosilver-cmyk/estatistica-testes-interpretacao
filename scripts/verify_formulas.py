@@ -6,6 +6,13 @@ Modo offline (padrão): valida identidades matemáticas e constantes calculávei
 Modo referência (--require-reference): compara também com SciPy e statsmodels
 (e pingouin, se instalado) nos mesmos conjuntos de dados; falha se SciPy ou
 statsmodels não estiverem disponíveis.
+
+Âmbito: Spearman (empates), Kendall tau_b, Mann-Whitney (U, p, r), t Student/
+Welch/emparelhado (d_z/d_av), ANOVA (F, eta^2, omega^2), Kruskal-Wallis (H,
+epsilon^2), qui-quadrado/Yates, V de Cramer (Bergsma), Fisher exato, McNemar
+e alfa de Cronbach. Não cobre RM-ANOVA (Greenhouse-Geisser/Huynh-Feldt),
+ANCOVA/fatorial, regressao logistica/Poisson/BN, Fisher r x c por Monte Carlo,
+IC de Cronbach (Feldt/bootstrap) nem testes post-hoc.
 """
 import argparse
 import math

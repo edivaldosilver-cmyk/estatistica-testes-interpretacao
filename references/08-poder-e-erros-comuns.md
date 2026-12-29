@@ -1,4 +1,6 @@
-# Família 8 — Poder Estatístico, Tamanho de Amostra e Erros Comuns
+# Referência 8 — Poder Estatístico, Tamanho de Amostra e Erros Comuns
+
+> Tópicos transversais às 7 famílias de testes (não é um 8.º grupo de testes).
 
 ## 8.1. Poder estatístico e tamanho de amostra
 

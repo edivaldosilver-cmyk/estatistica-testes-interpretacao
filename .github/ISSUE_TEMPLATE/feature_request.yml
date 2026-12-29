@@ -1,0 +1,36 @@
+name: Sugerir melhoria
+description: Propor novo teste, referência, exemplo ou melhoria de documentação/instalador.
+title: "[Melhoria]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou lacuna
+      description: Que necessidade ou limitação motiva a sugestão?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Descreva a alteração sugerida e, se aplicável, o ficheiro afetado.
+    validations:
+      required: true
+  - type: textarea
+    id: fundamentacao
+    attributes:
+      label: Fundamento estatístico / referências
+      description: Para novos testes ou fórmulas, indique referência (com DOI, se possível), pressupostos e tamanho de efeito.
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Outras abordagens ou soluções possíveis.
+  - type: checkboxes
+    id: contribuicao
+    attributes:
+      label: Contribuição
+      options:
+        - label: Disponho-me a preparar um pull request para esta melhoria.
+          required: false

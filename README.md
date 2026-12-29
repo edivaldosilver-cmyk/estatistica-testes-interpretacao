@@ -1,12 +1,15 @@
 # stats-skills-pt
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![validate](https://github.com/edivaldosilver-cmyk/stats-skills-pt/actions/workflows/validate.yml/badge.svg)](https://github.com/edivaldosilver-cmyk/stats-skills-pt/actions/workflows/validate.yml)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-blue)](https://agentskills.io)
 [![Multi-agent](https://img.shields.io/badge/Agentes-OpenCode_%7C_Claude_Code_%7C_Codex_%7C_Cursor_%7C_Gemini_CLI_%7C_Copilot-green)](https://agentskills.io/specification)
 
 Skill **multiagente** no formato aberto [Agent Skills](https://agentskills.io/specification) (`SKILL.md` + `references/`): guia operacional de testes estatísticos em investigação quantitativa em português. Funciona em qualquer agente compatível com o formato — não depende de recursos específicos do OpenCode.
 
-> **Nota:** skill descritivo (Markdown puro). A execução efetiva é feita pelo agente com Python/R/SPSS ou pelo utilizador.
+> **English summary:** Multi-agent Agent Skill (pt-PT/pt-BR) for selecting, applying and interpreting statistical tests: 27 tests in 7 families, assumptions, formulas, 95% CIs, effect sizes, power/sample-size formulas, common pitfalls, DOI references and a reproducible example. Compatible with OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot and other Agent Skills clients. See installation instructions below (outputs in Portuguese).
+
+**Nota:** skill descritivo (Markdown puro). A execução efetiva é feita pelo agente com Python/R/SPSS ou pelo utilizador.
 
 ## Quick start (3 linhas)
 
@@ -47,8 +50,10 @@ Invocação explícita: `@stats-skills-pt` no OpenCode, `/stats-skills-pt` no Cl
 
 - A pasta `.agents/skills/` é lida por Codex, Cursor, Gemini CLI, Copilot e Antigravity — uma única cópia serve esses agentes.
 - O Claude Code lê `.claude/skills/`; o OpenCode lê `~/.config/opencode/skills/` (global) e `.opencode/skills/` (projeto).
+- **Cursor:** algumas versões só leem skills a nível de projeto; nesse caso usar `./install.sh cursor --project` (ou `-Project` no Windows) dentro do repositório do projeto.
 - O `SKILL.md` segue estritamente a especificação Agent Skills: `name` igual ao nome da pasta, `description` ≤ 1024 caracteres, campos opcionais padrão (`license`, `compatibility`, `metadata`) e restantes dados em `metadata`.
 - A `description` foi escrita para os agentes decisores (discovery automático) e referências de ficheiros usam caminhos relativos à raiz da skill.
+- O CI testa formato e instaladores (todos os diretórios, arquivos e backups); a descoberta/ativação automática em cada agente real depende da implementação de Agent Skills desse agente e deve ser confirmada com um pedido de teste após instalar.
 
 ## O que faz
 
@@ -61,8 +66,11 @@ stats-skills-pt/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
+├── CITATION.cff
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
 ├── install.ps1
 ├── install.sh
 ├── references/
@@ -82,7 +90,12 @@ stats-skills-pt/
 │   ├── validate.mjs
 │   ├── verify_examples.py
 │   └── verify_formulas.py
-└── .github/workflows/validate.yml
+└── .github/
+    ├── ISSUE_TEMPLATE/
+    │   ├── bug_report.yml
+    │   └── feature_request.yml
+    ├── pull_request_template.md
+    └── workflows/validate.yml
 ```
 
 ## Cobertura (27 testes + diagnósticos)
@@ -98,7 +111,7 @@ stats-skills-pt/
 | Pressupostos | Shapiro-Wilk (3≤n≤5000 + Q-Q), Levene/BF, KS-Lilliefors |
 | Poder e erros comuns | Fórmulas de n/poder (médias, proporções, correlação, ANOVA, χ²), G*Power/pwr/statsmodels e checklist de erros |
 
-Fórmulas-chave (Spearman com empates, Kendall τ_b, Mann-Whitney *r* = |*Z*|/√*N*, ε², V de Cramér corrigido por Bergsma, McNemar, alfa de Cronbach) são verificadas em CI pelo `scripts/verify_formulas.py` contra SciPy, statsmodels e pingouin. O template de relatório está em `references/templates/relatorio.md`.
+Fórmulas-chave (Spearman com empates, Kendall τ_b, Mann-Whitney *r* = |*Z*|/√*N*, t Student/Welch/emparelhado, ANOVA F/η²/ω², Kruskal-Wallis H/ε², χ²/Yates, V de Cramér e Bergsma, Fisher exato, McNemar, alfa de Cronbach) são verificadas em CI pelo `scripts/verify_formulas.py` contra SciPy, statsmodels e pingouin. **Âmbito:** a verificação automática cobre as fórmulas implementadas no script; não inclui RM-ANOVA (Greenhouse-Geisser/Huynh-Feldt), ANCOVA, regressão logística/Poisson/BN, Fisher r×c por Monte Carlo nem IC de Cronbach por Feldt/bootstrap — esses tópicos são documentados nas referências e validados manualmente/por software. O template de relatório está em `references/templates/relatorio.md`.
 
 ## Norma linguística
 
@@ -106,7 +119,7 @@ Fórmulas-chave (Spearman com empates, Kendall τ_b, Mann-Whitney *r* = |*Z*|/�
 
 ## Instalação detalhada
 
-Os dois instaladores aceitam os mesmos alvos (`opencode`, `claude`, `codex`, `gemini`, `cursor`, `copilot`, `agents`, `all`). Sem alvos, instalam apenas no OpenCode (compatível com versões anteriores). Em todos os casos: backup `.bak` com timestamp se já existir versão instalada, cópia de `SKILL.md` e `references/`, e verificação de ausência de BOM.
+Os dois instaladores aceitam os mesmos alvos (`opencode`, `claude`, `codex`, `gemini`, `cursor`, `copilot`, `agents`, `all`). Sem alvos, instalam apenas no OpenCode (compatível com versões anteriores). Em todos os casos: backup `.bak` com timestamp se já existir versão instalada, cópia de `SKILL.md`, `references/` e `examples/`, e verificação de ausência de BOM.
 
 ### Linux / macOS
 
@@ -132,7 +145,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 claude -Project     # ins
 
 ### Instalação por projeto
 
-Usar `--project` (Linux/macOS) ou `-Project` (Windows), ou copiar `SKILL.md` e `references/` manualmente para `<projeto>/.opencode/skills/stats-skills-pt/` (OpenCode), `.claude/skills/stats-skills-pt/` (Claude Code) ou `.agents/skills/stats-skills-pt/` (Codex, Cursor, Gemini CLI, Copilot, Antigravity).
+Usar `--project` (Linux/macOS) ou `-Project` (Windows), ou copiar `SKILL.md`, `references/` e `examples/` manualmente para `<projeto>/.opencode/skills/stats-skills-pt/` (OpenCode), `.claude/skills/stats-skills-pt/` (Claude Code) ou `.agents/skills/stats-skills-pt/` (Codex, Cursor, Gemini CLI, Copilot, Antigravity).
 
 ### Desinstalação
 
@@ -150,11 +163,29 @@ Para instalações por projeto, apagar a pasta `skills/stats-skills-pt` dentro d
 
 ## Exemplo de saída
 
-n₁ = 47 (Feminino), n₂ = 53 (Masculino); Shapiro Feminino p = 0,08, Masculino p = 0,04; Levene p = 0,03 → Mann-Whitney U ≈ 1042,5; p = 0,16; r = 0,14; IC95% de r ≈ [−0,06; 0,33]. Associação, não causalidade; dados sintéticos.
+Exemplo ilustrativo do `SKILL.md` (valores hipotéticos, não corresponde ao dataset do repositório): n₁ = 47 (Feminino), n₂ = 53 (Masculino); Shapiro Feminino p = 0,08, Masculino p = 0,04; Levene p = 0,03 → Mann-Whitney U ≈ 1042,5; p = 0,16; r = 0,14; IC95% de r ≈ [−0,06; 0,33]. Associação, não causalidade; dados sintéticos.
+
+Exemplo reprodutível do repositório (`examples/dataset_sintetico.csv`, n = 20/20): Mann-Whitney U = 114,0; p ≈ 0,014; r = 0,39; IC95% de r (Fisher) ≈ [0,09; 0,62]; dados sintéticos — valida apenas o pipeline (`examples/analise_exemplo.py`).
 
 ## Referências e Validação
 
-Ver secção final de `SKILL.md` (15 referências com DOI). CI em `.github/workflows/validate.yml` valida Markdown, frontmatter (especificação Agent Skills), instalação multiagente global e por projeto (Ubuntu/Windows), exemplo reprodutível e fórmulas comparadas com SciPy, statsmodels e pingouin.
+Ver secção final de `SKILL.md` (15 referências com DOI). CI em `.github/workflows/validate.yml` valida Markdown, frontmatter (especificação Agent Skills), instalação multiagente global e por projeto (Ubuntu/Windows, incluindo `examples/`), exemplo reprodutível e fórmulas comparadas com SciPy, statsmodels e pingouin. Os assets de cada release incluem um zip do skill pronto a instalar.
+
+## Citação
+
+Se usar o skill em trabalho académico ou investigação, cite-o conforme `CITATION.cff`:
+
+```text
+edivaldosilver-cmyk. (2026). stats-skills-pt — Skill multiagente de testes
+estatísticos (pt-PT/pt-BR) (Versão 1.3.1) [Software]. MIT.
+https://github.com/edivaldosilver-cmyk/stats-skills-pt
+```
+
+## Contribuir, segurança e conduta
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — desenvolvimento local, validações e regras para pull requests.
+- [SECURITY.md](SECURITY.md) — comunicação privada de vulnerabilidades e boas práticas com dados.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — código de conduta da comunidade.
 
 ## Licença
 

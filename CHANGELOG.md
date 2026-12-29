@@ -1,8 +1,16 @@
 # Changelog
 
+## [1.3.1] - 2026-12-29
+
+- **Instaladores completos:** `install.sh` e `install.ps1` passam a copiar também `examples/` (sem `__pycache__`) para todos os alvos, com backup `.bak`; o CI verifica os exemplos nas instalações global e por projeto em Ubuntu e Windows. Corrige a referência quebrada a `examples/` na skill instalada.
+- **README:** badge do workflow `validate`, resumo em inglês, âmbito explícito da verificação automática de fórmulas, nota sobre Cursor e validação manual em agentes reais, alinhamento do exemplo reprodutível com `examples/` e estrutura atualizada.
+- **Documentação de apoio:** `CITATION.cff`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` ampliado e templates de issue/PR em `.github/`.
+- **Clareza:** exemplo ilustrativo do `SKILL.md` marcado como hipotético e remetido para o exemplo reprodutível; `references/08-poder-e-erros-comuns.md` passa a "Referência 8 — tópicos transversais" para não sugerir uma 8.ª família de testes.
+- **Validador:** exige os novos ficheiros, verifica a cópia de `examples/` nos instaladores e sincroniza `metadata.version` (`SKILL.md`), `CHANGELOG.md` e `CITATION.cff` (versão e data).
+
 ## [1.3.0] - 2026-12-27
 
-- **Família 8 — poder estatístico, tamanho de amostra e erros comuns:** novo `references/08-poder-e-erros-comuns.md` com fórmulas de n/poder (2 médias, 2 proporções, correlação por Fisher z, ANOVA, χ², regressão logística/EPV), exemplos numéricos, comandos G*Power/R/Python e checklist de erros comuns; `SKILL.md` passa a apontar para este ficheiro e para `references/templates/relatorio.md` no Formato de Saída.
+- **Referência 8 — poder estatístico, tamanho de amostra e erros comuns:** novo `references/08-poder-e-erros-comuns.md` com fórmulas de n/poder (2 médias, 2 proporções, correlação por Fisher z, ANOVA, χ², regressão logística/EPV), exemplos numéricos, comandos G*Power/R/Python e checklist de erros comuns; `SKILL.md` passa a apontar para este ficheiro e para `references/templates/relatorio.md` no Formato de Saída.
 - **`scripts/verify_formulas.py`:** valida em modo offline (identidades e constantes) e em modo referência (`--require-reference`) contra SciPy, statsmodels e pingouin: Spearman com empates, Kendall τ_b, Mann-Whitney (U, p com empates/continuidade, r = |Z|/√N), t Student/Welch/emparelhado (d_z vs d_av), ANOVA (F, η², ω²), Kruskal-Wallis (H, ε²), qui-quadrado/Yates, V de Cramér e correção de Bergsma, Fisher exato, McNemar e alfa de Cronbach.
 - **CI:** instala SciPy, statsmodels e pingouin e corre `verify_formulas.py --require-reference` em Ubuntu e Windows (além do exemplo e dos instaladores multiagente).
 - **`description` do frontmatter** ampliada com os nomes dos testes (≈ 600 caracteres, dentro do limite de 1024) para melhorar o discovery automático; `metadata.version` atualizada para `"1.3.0"`.

@@ -32,6 +32,8 @@ jobs:
             DEST="$TMPHOME/$d/skills/stats-skills-pt"
             test -f "$DEST/SKILL.md"
             test -f "$DEST/references/01-comparacao-2-grupos.md"
+            test -f "$DEST/examples/dataset_sintetico.csv"
+            test -f "$DEST/examples/analise_exemplo.py"
           done
           sleep 1
           HOME="$TMPHOME" bash install.sh opencode
@@ -41,6 +43,7 @@ jobs:
           (cd "$TMPPROJ" && bash "$REPO/install.sh" claude agents --project)
           test -f "$TMPPROJ/.claude/skills/stats-skills-pt/SKILL.md"
           test -f "$TMPPROJ/.agents/skills/stats-skills-pt/references/01-comparacao-2-grupos.md"
+          test -f "$TMPPROJ/.agents/skills/stats-skills-pt/examples/dataset_sintetico.csv"
           rm -rf "$TMPHOME" "$TMPPROJ"
       - name: Install (Windows)
         if: runner.os == 'Windows'
@@ -52,6 +55,8 @@ jobs:
             $dest = Join-Path $HOME "$d\skills\stats-skills-pt"
             if (-not (Test-Path (Join-Path $dest "SKILL.md"))) { throw "SKILL.md em falta: $dest" }
             if (-not (Test-Path (Join-Path $dest "references\01-comparacao-2-grupos.md"))) { throw "references em falta: $dest" }
+            if (-not (Test-Path (Join-Path $dest "examples\dataset_sintetico.csv"))) { throw "examples em falta: $dest" }
+            if (-not (Test-Path (Join-Path $dest "examples\analise_exemplo.py"))) { throw "examples em falta: $dest" }
           }
           Start-Sleep -Seconds 1
           ./install.ps1 opencode
@@ -64,6 +69,7 @@ jobs:
             & "$repo\install.ps1" claude, agents -Project
             if (-not (Test-Path (Join-Path $proj ".claude\skills\stats-skills-pt\SKILL.md"))) { throw "projeto claude em falta" }
             if (-not (Test-Path (Join-Path $proj ".agents\skills\stats-skills-pt\references\01-comparacao-2-grupos.md"))) { throw "projeto agents em falta" }
+            if (-not (Test-Path (Join-Path $proj ".agents\skills\stats-skills-pt\examples\dataset_sintetico.csv"))) { throw "projeto examples em falta" }
           } finally {
             Pop-Location
           }

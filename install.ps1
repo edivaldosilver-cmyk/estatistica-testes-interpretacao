@@ -1,6 +1,6 @@
 # install.ps1 — instala o skill stats-skills-pt em múltiplos agentes
 # Uso: ./install.ps1 [agente ...] [-Project]
-# Cria backup com timestamp, copia SKILL.md e references/, grava em UTF-8 sem BOM e verifica os primeiros bytes.
+# Cria backup com timestamp, copia SKILL.md, references/ e examples/, grava em UTF-8 sem BOM e verifica os primeiros bytes.
 
 param(
     [Parameter(Position = 0)]
@@ -18,8 +18,8 @@ function Show-Usage {
     @"
 Uso: ./install.ps1 [agente ...] [-Project]
 
-Instala o skill stats-skills-pt (SKILL.md + references/) no diretório global
-de cada agente. Sem argumentos instala apenas no OpenCode.
+Instala o skill stats-skills-pt (SKILL.md + references/ + examples/) no
+diretório global de cada agente. Sem argumentos instala apenas no OpenCode.
 
 Agentes:
   opencode   ~/.config/opencode/skills/stats-skills-pt   (padrão)
@@ -42,8 +42,9 @@ if ($Help) {
     exit 0
 }
 
-$src     = Join-Path $PSScriptRoot "SKILL.md"
-$srcRefs = Join-Path $PSScriptRoot "references"
+$src         = Join-Path $PSScriptRoot "SKILL.md"
+$srcRefs     = Join-Path $PSScriptRoot "references"
+$srcExamples = Join-Path $PSScriptRoot "examples"
 
 if (-not (Test-Path $src)) {
     Write-Error "SKILL.md não encontrado em $PSScriptRoot"
@@ -89,6 +90,7 @@ foreach ($agent in $resolved) {
     $dir    = Join-Path (Join-Path $root $rel) $skillName
     $path   = Join-Path $dir "SKILL.md"
     $refDir = Join-Path $dir "references"
+    $exDir  = Join-Path $dir "examples"
 
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
@@ -110,6 +112,18 @@ foreach ($agent in $resolved) {
         Copy-Item $srcRefs $refDir -Recurse -Force
         $nRefs = (Get-ChildItem $refDir -Recurse -File).Count
         Write-Output "Referências instaladas: $nRefs ficheiros"
+    }
+
+    if (Test-Path $srcExamples) {
+        if (Test-Path $exDir) {
+            Copy-Item $exDir "$exDir.$stamp.bak" -Recurse -Force
+            Remove-Item $exDir -Recurse -Force
+        }
+        Copy-Item $srcExamples $exDir -Recurse -Force
+        $pycache = Join-Path $exDir "__pycache__"
+        if (Test-Path $pycache) { Remove-Item $pycache -Recurse -Force }
+        $nExamples = (Get-ChildItem $exDir -Recurse -File).Count
+        Write-Output "Exemplos instalados: $nExamples ficheiros"
     }
 
     $b = [System.IO.File]::ReadAllBytes($path)
