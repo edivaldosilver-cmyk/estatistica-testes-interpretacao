@@ -5,7 +5,7 @@ license: MIT
 compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
 metadata:
   norma: pt-pt
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # stats-skills-pt
@@ -27,11 +27,12 @@ Guia operacional para seleção, execução e interpretação de testes estatís
 3. **Significância ≠ importância.** Julgar relevância pelo tamanho de efeito e IC95%, não apenas por *p*.
 4. **Não-significativo ≠ ausência de efeito.** *p* > α significa ausência de evidência suficiente contra H0.
 5. **Correlação ≠ causalidade.** Em estudos transversais, declarar "associação, não causalidade".
-6. **Múltiplas comparações.** Distinguir **FWER** (Bonferroni, Holm) de **FDR** (Benjamini-Hochberg) e declarar o método.
-7. **Tamanho de efeito obrigatório.** *d* de Cohen (t), η²/ω² (ANOVA; preferir ω² por ser menos enviesado), *V* de Cramer, *r*/ρ, *OR*/*RR*, *r* = Z/√N (Mann-Whitney).
+6. **Múltiplas comparações.** Distinguir **FWER** (Bonferroni, Holm) de **FDR** (Benjamini-Hochberg) e declarar o método. Sempre reportar o software, versão e pacotes utilizados (reprodutibilidade).
+7. **Tamanho de efeito obrigatório.** *d* de Cohen (t), η²/ω² (ANOVA; preferir ω² por ser menos enviesado), *V* de Cramer, *r*/ρ, *OR*/*RR*, *r* = Z/√N (Mann-Whitney). Exige-se sempre o reporte de IC95%.
 8. **Dados sintéticos.** Se marcado como sintético, a análise valida apenas o pipeline e não gera conclusões substantivas.
 9. **Sem invenção de números.** Se não for possível calcular com os dados fornecidos, apresentar fórmula/software e declarar explicitamente que não foi executado; solicitar *n*, desenho e omissos antes de escolher o teste.
 10. **Welch por padrão.** Em comparação de 2 médias independentes, usar *t* de Welch como padrão quando não houver certeza de homocedasticidade (Delacre et al., 2017).
+11. **Dados Omissos.** Reportar explicitamente o método de tratamento (ex: exclusão por lista, imputação múltipla) conforme normas JARS-Quant/STROBE.
 
 ## Árvore de Decisão
 
