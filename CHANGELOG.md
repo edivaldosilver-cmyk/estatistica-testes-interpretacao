@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0] - 2026-12-29
+
+- **Validador de tabelas Markdown:** `scripts/validate_tables.py` integrado ao CI (.github/workflows/validate.yml); todas as tabelas Markdown validated como corretas.
+- **Índice modular:** `references/INDICE-MODULAR.md` — índice de modularidade e navegação entre fichários de domínio.
+- **CODEOWNERS:** `.github/CODEOWNERS` — governança explícita de revisão de pull requests.
+- **Pressupostos exemplos R/Python:** `references/07-pressupostos.md` — exemplos de implementação em R e Python para pressupostos de teste.
+- **CHANGELOG criado/atualizado:** registro completo de alterações da release v1.4.0.
+- **Release v1.4.0 publicada** no GitHub (commit `904bc5d`).
+
 ## [1.3.1] - 2026-12-29
 
 - **Instaladores completos:** `install.sh` e `install.ps1` passam a copiar também `examples/` (sem `__pycache__`) para todos os alvos, com backup `.bak`; o CI verifica os exemplos nas instalações global e por projeto em Ubuntu e Windows. Corrige a referência quebrada a `examples/` na skill instalada.

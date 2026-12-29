@@ -1,4 +1,5 @@
 # Família 5 — Predição e Modelação
+# Family 5 — Prediction and Modeling
 
 ## 5.1. Regressão linear simples
 

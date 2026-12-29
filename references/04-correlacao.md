@@ -1,4 +1,5 @@
 # Família 4 — Correlação
+# Family 4 — Correlation
 
 ## 4.1. Pearson r
 

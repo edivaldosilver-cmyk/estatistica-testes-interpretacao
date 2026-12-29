@@ -1,4 +1,5 @@
 # Família 1 — Comparação de Médias (2 Grupos)
+# Family 1 — Comparison of Means (2 Groups)
 
 ## 1.1. Teste t de Student (independente)
 

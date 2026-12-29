@@ -1,4 +1,5 @@
 # Família 3 — Associação entre Categóricas
+# Family 3 — Association between Categorical Variables
 
 ## 3.1. Qui-quadrado de independência
 

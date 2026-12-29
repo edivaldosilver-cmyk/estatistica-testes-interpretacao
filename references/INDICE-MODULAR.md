@@ -1,4 +1,5 @@
 # Índice de Referências Operacionais — stats-skills-pt
+# Operational References Index — stats-skills-pt
 
 Este repositório contém fichários de apoio para a skill `stats-skills-pt`. Cada ficheiro foca um domínio específico da análise estatística, permitindo consulta independente ou combinação entre domínios.
 

@@ -1,4 +1,5 @@
 # Família 6 — Consistência Interna e Fiabilidade
+# Family 6 — Internal Consistency and Reliability
 
 ## 6.1. Alfa de Cronbach
 

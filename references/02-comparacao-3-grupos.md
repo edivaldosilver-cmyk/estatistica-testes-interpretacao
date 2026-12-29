@@ -1,4 +1,5 @@
 # Família 2 — Comparação de Médias (3+ Grupos)
+# Family 2 — Comparison of Means (3+ Groups)
 
 ## 2.1. ANOVA one-way
 

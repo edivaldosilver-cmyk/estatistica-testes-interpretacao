@@ -1,4 +1,5 @@
 # Referência 8 — Poder Estatístico, Tamanho de Amostra e Erros Comuns
+# Reference 8 — Statistical Power, Sample Size and Common Errors
 
 > Tópicos transversais às 7 famílias de testes (não é um 8.º grupo de testes).
 

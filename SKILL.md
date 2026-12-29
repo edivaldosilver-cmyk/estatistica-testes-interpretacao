@@ -5,7 +5,7 @@ license: MIT
 compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
 metadata:
   norma: pt-pt
-  version: "1.3.2"
+  version: "1.4.0"
 ---
 
 # stats-skills-pt
@@ -136,5 +136,6 @@ Usar `references/templates/relatorio.md` como estrutura mínima do relatório.
 - `references/06-fiabilidade.md`
 - `references/07-pressupostos.md`
 - `references/08-poder-e-erros-comuns.md`
+- `references/INDICE-MODULAR.md`
 - `references/templates/relatorio.md`
 - `examples/analise_exemplo.py` e `examples/dataset_sintetico.csv`

@@ -1,4 +1,5 @@
 # Família 7 — Pressupostos e Diagnóstico
+# Family 7 — Test Assumptions and Diagnostics
 
 ## 7.1. Shapiro-Wilk (normalidade)
 
