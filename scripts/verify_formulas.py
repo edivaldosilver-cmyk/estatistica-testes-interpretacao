@@ -550,12 +550,14 @@ def reference_checks():
 
     # pingouin (opcional): alfa de Cronbach
     try:
+        import pandas as pd
         import pingouin as pg
 
         print(f"Referência: pingouin {pg.__version__}")
         rows = [[1, 2, 1], [3, 4, 2], [2, 3, 2], [4, 5, 4], [3, 3, 2]]
         items = [[row[j] for row in rows] for j in range(3)]
-        check("pingouin cronbach_alpha", pg.cronbach_alpha(data=rows)[0], cronbach_alpha(items), 1e-10)
+        frame = pd.DataFrame(rows, columns=["i1", "i2", "i3"])
+        check("pingouin cronbach_alpha", pg.cronbach_alpha(data=frame)[0], cronbach_alpha(items), 1e-10)
     except ImportError:
         print("Aviso: pingouin não instalado; verificação do alfa de Cronbach limitada ao modo offline.")
 
