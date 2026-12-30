@@ -59,6 +59,30 @@ Invocação explícita: `@stats-skills-pt` no OpenCode, `/stats-skills-pt` no Cl
 
 Para cada teste, responde a: **Porquê**, **Como**, **Quando**, **Onde**, **Que conclusões** (com p, **IC95% do efeito/estimativa** e tamanho de efeito).
 
+### Fluxograma de Decisão Rápida (Guia Visual)
+
+```mermaid
+graph TD
+    A[Tipo de Variável / Pergunta] --> B{Comparar Grupos?}
+    A --> C{Relação / Associação?}
+    A --> D{Predição / Modelação?}
+    A --> E{Fiabilidade / Consistência?}
+
+    B -->|2 Grupos| B1{Independentes ou Emparelhados?}
+    B1 -->|Independentes| B11[Paramétrico: t Student / Welch<br/>Não paramétrico: Mann-Whitney U]
+    B1 -->|Emparelhados| B12[Paramétrico: t emparelhado<br/>Não paramétrico: Wilcoxon]
+    
+    B -->|3+ Grupos| B2[Paramétrico: ANOVA / Welch<br/>Não paramétrico: Kruskal-Wallis / Friedman]
+
+    C -->|Categóricas| C1[Qui-quadrado / Fisher / McNemar]
+    C -->|Contínuas| C2[Pearson / Spearman / Kendall tau]
+
+    D -->|Contínua (Métrica)| D1[Regressão Linear Simples / Múltipla]
+    D -->|Binária / Categórica| D2[Regressão Logística]
+
+    E -->|Itens de Escala| E1[Alfa de Cronbach / Ómega de McDonald]
+```
+
 ## Estrutura
 
 ```text

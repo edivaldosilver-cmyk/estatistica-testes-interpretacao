@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.1] - 2026-12-30
+
+- **Testes de instaladores:** Adicionado `scripts/test_installers.mjs` para validação automatizada dos instaladores e estrutura de arquivos.
+- **Guia visual no README:** Incluído um fluxograma em Mermaid.js no `README.md` para orientação visual na escolha de testes estatísticos.
+- **Versão atualizada:** Versão atualizada para v1.4.1 em `SKILL.md` e `CITATION.cff`.
+
 ## [1.4.0] - 2026-12-29
 
 - **Validador de tabelas Markdown:** `scripts/validate_tables.py` integrado ao CI (.github/workflows/validate.yml); todas as tabelas Markdown validated como corretas.

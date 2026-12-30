@@ -9,7 +9,7 @@ abstract: >-
   Compatível com OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI e GitHub Copilot.
 authors:
   - name: "edivaldosilver-cmyk"
-version: 1.4.0
+version: 1.4.1
 date-released: 2026-12-29
 license: MIT
 repository-code: "https://github.com/edivaldosilver-cmyk/stats-skills-pt"

@@ -82,3 +82,5 @@ jobs:
         run: python -m pip install --quiet --disable-pip-version-check scipy statsmodels pingouin
       - name: Verify formulas against reference packages
         run: python scripts/verify_formulas.py --require-reference
+      - name: Test Installers Automation
+        run: node scripts/test_installers.mjs

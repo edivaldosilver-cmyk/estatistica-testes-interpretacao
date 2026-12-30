@@ -5,7 +5,7 @@ license: MIT
 compatibility: Funciona em qualquer agente compatível com Agent Skills (OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, GitHub Copilot); só Markdown, sem código nem rede.
 metadata:
   norma: pt-pt
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # stats-skills-pt
